@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- Added the opt-in `environments` and `review` tool groups (42 tools, none in the default surface): Sandbox and Live environments, promotion preview/start/rollback/resume/pullback, dry-run-first teardown, captured would-be sends, proof and confidence runs, review sessions, agent safety policies, delete tools for workflows, chatflows, datasets, widgets and data tables, and `environment` on `swfte_workflows_execute`. Live-affecting calls need `confirm:true` and `SWFTE_ALLOW_DEPLOY=1`; there is no approve tool.
+
 ## 0.2.0 - 2026-09-30
 
 First release published to npm (the `v0.1.0` tag was never published).

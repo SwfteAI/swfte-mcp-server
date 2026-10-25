@@ -63,6 +63,11 @@ export const TOOL_GROUPS = [
   // subset of one, or superseded by an advertised tool that does strictly
   // more). Out of DEFAULT_GROUPS so they do not spend the budget twice; still
   // reachable by name through SWFTE_TOOLS=…,extras.
+  // Sandbox -> prove -> promote -> Live loop: environments, sandbox, promotions, teardown, the
+  // delete tools and data tables. Opt in with SWFTE_TOOLS=…,environments (not a default group).
+  'environments',
+  // Proof, confidence, review sessions, approvals inbox and agent safety policies. Opt in likewise.
+  'review',
   'extras',
 ] as const;
 
@@ -71,7 +76,7 @@ export type ToolGroup = (typeof TOOL_GROUPS)[number];
 /**
  * Groups advertised when `SWFTE_TOOLS` is unset.
  *
- * The full surface is 241 tools, which measurably degrades a model's ability
+ * The full surface is 283 tools, which measurably degrades a model's ability
  * to pick the right one (test/tools.test.ts "the budget comment carries the measured counts" keeps
  * these two numbers true). This subset covers building, shipping, and inspecting
  * the artifacts people actually reach for; the rest stay one env var away.
@@ -146,9 +151,12 @@ export const DEFAULT_GROUPS: ToolGroup[] = [
   // these operations. The three catalog/provenance operations stay core so the
   // reuse path includes its contract and rationale; translate_check stays beside
   // export_code in workflows. This explicitly raises the budget 105 -> 109.
-  // Measured now: 241 registered, 109 advertised against the ceiling of 109 —
+  // Measured now: 283 registered, 109 advertised against the ceiling of 109 —
   //   core 44, workflows 17, agents 10, chatflows 12, deployments 7,
   //   datasets 6, modules 6, connect 4, untagged 3.
+  // `environments` and `review` (MCP-GAPS P0/P1: Sandbox, promotion, teardown, proof, confidence,
+  // review sessions, agent policies, deletes) are new opt-in groups and add 0 to the default surface:
+  // 42 registered tools, 0 advertised. Reach them with SWFTE_TOOLS=…,environments,review.
   // `journeys` and `relay` are deliberately absent, and that is a decision to
   // revisit rather than a default to inherit. The surface sits at 109 against
   // a ceiling of 109 — a ceiling that exists because a large advertised surface

@@ -1,6 +1,6 @@
 # Tool reference
 
-`@swfte/mcp-server` exposes **241 tools**, of which a curated **109** are
+`@swfte/mcp-server` exposes **283 tools**, of which a curated **109** are
 advertised by default. See [ATTACH.md](ATTACH.md) for `SWFTE_TOOLS`.
 
 `swfte_translate_check` is a read-only dry-run POST to
@@ -366,6 +366,50 @@ A "run" is any Relay-tracked unit of work — an agent chat, a journey's workflo
 | `swfte_relay_mailboxes_get_profile` | GET | `/v2/mailbox/profile` |
 
 There is no separate mailbox-binding CRUD resource on the API — an inbox is bound to a journey by setting its `definitionJson.trigger` to `{type:"email", email, secretId}` and deploying with `swfte_journeys_deploy`. This tool only resolves the real address behind a newly-connected Gmail `secretId` so you can populate that trigger correctly.
+
+---
+
+## Environments, Sandbox and promotion — `swfte_environments_*` (group `environments`, opt-in)
+
+Backed by agents-service PR #492. A switched-off backend answers 404, which these tools report as `{available:false, reason, code}` instead of an error. `swfte_whoami` reports it as `environments.available`.
+`confirm` = `confirm:true`; **Live** = also `SWFTE_ALLOW_DEPLOY=1`. Without them nothing is sent and the result is `{dryRun, refused, reason, wouldSend}`.
+
+| Tool | Method | Path | Gate |
+|---|---|---|---|
+| `swfte_environments_list` | GET | `/v2/environments` | |
+| `swfte_environment_artifact` | GET | `/v2/environments/artifacts/{kind}/{id}` | |
+| `swfte_environments_compare` | GET | `/v2/environments/compare` | |
+| `swfte_environments_promote_changes` | POST | `/v2/environments/promote-changes` | confirm + Live |
+| `swfte_environments_discard` | POST | `/v2/environments/discard` | confirm |
+| `swfte_sandbox_overview` | GET | `/v2/sandbox/overview` + `/v2/sandbox/quota` | |
+| `swfte_sandbox_outbox` | GET | `/v2/sandbox/outbox[/{id}]` (never `send-to-me`) | |
+| `swfte_sandbox_captures` | GET | `/v2/sandbox/executions/{id}/captures` | |
+| `swfte_promotions_targets` | GET | `/v2/promotions/targets` | |
+| `swfte_promotions_preview` | POST | `/v2/promotions/preview` (no side effect) | |
+| `swfte_promotions_start` | POST | `/v2/promotions` | confirm + Live |
+| `swfte_promotions_get` / `_list` | GET | `/v2/promotions/{id}` · `/v2/promotions?artifactKind&artifactId` | |
+| `swfte_promotions_rollback` / `_resume` | POST | `/v2/promotions/{id}/rollback` · `/resume` | confirm + Live |
+| `swfte_promotions_pullback` | POST | `/v2/promotions/pullback` | |
+| `swfte_solution_teardown` | composite | rollback → `/v1/deployments/{id}/terminate` → delete → re-read; `dryRun` defaults true | confirm (+ Live when a rollback is planned) |
+| `swfte_workflows_delete` · `swfte_chatflows_delete` · `swfte_datasets_delete` · `swfte_widgets_delete` | DELETE | `/v2/workflows/{id}` · `/v2/chatflows/{id}` · `/api/v2/datasets/{id}` · `/api/v2/widgets/{id}` | confirm |
+| `swfte_data_tables_list` / `_create` / `_rows_insert` / `_delete` | GET / POST / POST / DELETE | `/v2/data-tables[/{id}[/rows]]` | delete: confirm |
+
+`swfte_workflows_execute` also takes `environment: "sandbox" | "live"`. `sandbox` sends the server-honoured `testingFlag`.
+
+## Proof, confidence, review and safety policies — `swfte_proof_*` … (group `review`, opt-in)
+
+| Tool | Method | Path | Gate |
+|---|---|---|---|
+| `swfte_proof_get` / `_run` | GET / POST | `/v2/proof/{kind}/{id}` (a stale hash is a typed `STALE_CONTENT` refusal) | |
+| `swfte_confidence_run` | POST | `/v2/confidence/runs` + `/estimate`; `/runs/{id}/start` | start: confirm |
+| `swfte_confidence_get` | GET | `/v2/confidence/runs/{id}[/findings\|evidence\|audit\|snapshot\|report]` · `/v2/confidence/results` | |
+| `swfte_review_start` / `_get` / `_item` / `_finding` | POST / GET / POST / POST | `/v2/review/sessions[...]` (item ops: suggest, check) | |
+| `swfte_review_room` | GET | `/v2/review/{actionId}?hash=` (run/mark need a signed-in person: not offered) | |
+| `swfte_approvals_inbox` | GET | `/v2/approvals/inbox` | |
+| `swfte_agents_policies_list` / `_set` / `_delete` | GET / POST\|PUT / DELETE | `/v2/agents/{id}/policies[/{policyId}]` | delete: confirm |
+| `swfte_review_signoff` · `_request_changes` · `swfte_action_reject` · `_request_changes` | POST | `/v2/review/sessions/{id}/signoff` … `/v2/actions/{id}/reject` | registered only with `SWFTE_ALLOW_GATE_DECISIONS=1`; confirm; sign-off refuses a stale content or plan hash before sending |
+
+There is deliberately no approve tool, no item-confirm and no accept-risk: those stay with a signed-in person.
 
 ---
 

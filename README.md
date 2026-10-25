@@ -17,7 +17,7 @@ If you don't know what Swfte is, [start here](https://www.swfte.com). It's the u
 
 ## What this gives you
 
-- **241 MCP tools** (109 advertised by default; gate resolution needs `SWFTE_ALLOW_GATE_DECISIONS=1`) that wrap every important V2 endpoint — agents, chatflows, workflows, Relay journeys/runs/mailboxes, conversations, datasets, files, RAG, MCP-on-MCP, modules, marketplace, voice, audit, cost-control.
+- **283 MCP tools** (109 advertised by default; gate resolution needs `SWFTE_ALLOW_GATE_DECISIONS=1`) that wrap every important V2 endpoint — agents, chatflows, workflows, Relay journeys/runs/mailboxes, conversations, datasets, files, RAG, MCP-on-MCP, modules, marketplace, voice, audit, cost-control.
 - **Stdio transport** — works out of the box with Claude Desktop and Claude Code.
 - **Workspace-scoped** — set `SWFTE_WORKSPACE_ID` once, or pass `workspaceId` per call.
 - **Credential stays local** — your API key is read from the environment of the machine running the MCP server, sent only to `SWFTE_BASE_URL`, and never written to disk or returned to the model. See [Security model](#security-model) for what the server can read, write and send.
@@ -51,7 +51,7 @@ widget, application, or MCP server**.
   server-side page cap, read-merge-write updates where the raw PATCH would wipe
   omitted fields, retry with load-shedding detection, and typed error envelopes
   carrying the backend's own code plus a suggested action.
-- **241 tools available, 109 advertised by default**, adjustable via `SWFTE_TOOLS`.
+- **283 tools available, 109 advertised by default**, adjustable via `SWFTE_TOOLS`.
 - **Stdio transport**, multi-arch Docker image, and Zod-typed inputs published
   as JSON Schema over `tools/list`.
 
@@ -187,6 +187,8 @@ fail or slow a tool. `SWFTE_TELEMETRY=0` turns it off; nothing is sent at all.
 | **Agents** | `swfte_agents_*` | list, get, create, update, delete, find by name/type/capability, wizard generate/quick/templates |
 | **ChatFlows** | `swfte_chatflows_*` | list/get/create, validate, deploy, publish, session start/get, builder templates |
 | **Workflows** | `swfte_workflows_*` | list, get, create, validate, clone, export, publish, deployment status, pre-deploy, execute, list/get/pause/resume executions, node-level traces |
+| **Environments & Sandbox** (opt-in: `SWFTE_TOOLS=…,environments`) | `swfte_environments_*`, `swfte_sandbox_*`, `swfte_promotions_*`, `swfte_solution_teardown`, `swfte_*_delete`, `swfte_data_tables_*` | list/compare Sandbox vs Live, promote changes, discard, captured would-be sends, promotion preview/start/get/rollback/resume/pullback, dry-run-first teardown. Anything that changes Live needs `confirm:true` **and** `SWFTE_ALLOW_DEPLOY=1`; deletes need `confirm:true`. A backend with the Sandbox switched off answers `{available:false, reason}` |
+| **Proof & review** (opt-in: `SWFTE_TOOLS=…,review`) | `swfte_proof_*`, `swfte_confidence_*`, `swfte_review_*`, `swfte_approvals_inbox`, `swfte_agents_policies_*` | proof and confidence runs (start needs `confirm:true`), review sessions, suggestions and findings, agent safety policies. There is **no approve tool**: sign-off, request-changes and reject exist only with `SWFTE_ALLOW_GATE_DECISIONS=1` |
 | **Journeys** | `swfte_journeys_*` | list/get/create/update/delete templates, generate from prompt, deploy/run/test a journey, app-level multi-journey deploy |
 | **Relay Runs** | `swfte_relay_runs_*` | list, get, conversation snapshot, cancel (resolving a paused gate needs `SWFTE_ALLOW_GATE_DECISIONS=1`) |
 | **Relay Mailboxes** | `swfte_relay_mailboxes_*` | resolve a connected mailbox's address for a journey's email trigger |
@@ -236,7 +238,7 @@ or `mcp-server`.
 | Cost control | `swfte_cost_*` | `cost` | |
 | Agent mail | `swfte_agent_mail_*` | `agent-mail` | |
 
-Advertising all 241 tools measurably degrades a model's ability to pick the
+Advertising all 283 tools measurably degrades a model's ability to pick the
 right one, so 109 are advertised by default. `SWFTE_TOOLS=all` widens it, and
 `swfte_whoami` reports which groups are live and what is hidden — nothing
 disappears silently.

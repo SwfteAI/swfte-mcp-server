@@ -58,6 +58,20 @@ export const whoamiTools: ToolDefinition[] = [
       ]);
 
       const results: ProbeResult<unknown>[] = [member, tokens, usage];
+
+      // Sandbox / environments capability. The backend answers 404 when its flags are off, which
+      // is an answer ("not enabled here"), not a failure. Probed only when the credential works,
+      // and never counted in partialFailures: it describes the deployment, not the identity.
+      const sandbox = results.some((r) => r.ok)
+        ? await probe('environments', () => client.request({ method: 'GET', path: '/v2/environments', retries: 0 }))
+        : null;
+      const environments = !sandbox
+        ? undefined
+        : sandbox.ok
+          ? { available: true }
+          : sandbox.status === 404
+            ? { available: false, reason: 'sandbox backend not enabled' }
+            : { available: 'unknown', reason: 'could not be determined', status: sandbox.status };
       const failures = results.filter((r): r is Extract<ProbeResult<unknown>, { ok: false }> => !r.ok);
 
       // Every probe failing on auth means the credential itself is bad. Say that
@@ -70,6 +84,7 @@ export const whoamiTools: ToolDefinition[] = [
         connected: results.some((result) => result.ok),
         endpoint: client.baseUrl,
         credentialKind: config.credentialKind,
+        ...(environments ? { environments } : {}),
         ...(allAuthFailed
           ? {
               problem: 'Every identity probe was rejected — the credential is invalid, expired, or revoked.',

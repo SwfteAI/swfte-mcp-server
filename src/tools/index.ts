@@ -36,6 +36,9 @@ import { customNodeWizardTools } from './custom-node-wizard.js';
 import { journeyTools } from './journeys.js';
 import { relayRunTools } from './relay-runs.js';
 import { relayMailboxTools } from './relay-mailboxes.js';
+import { environmentTools } from './environments.js';
+import { lifecycleTools } from './lifecycle.js';
+import { reviewTools } from './review.js';
 // Studio as source of truth: reuse-first, code bridge, approval-gated wiring.
 import { catalogTools } from './catalog.js';
 import { scaffoldTools } from './scaffold.js';
@@ -103,6 +106,11 @@ export const allTools: ToolDefinition[] = [
   ...tag('journeys', journeyTools),
   ...tag('relay', relayRunTools),
   ...tag('relay', relayMailboxTools),
+  // Agency loop (MCP-GAPS P0/P1). Their own groups, deliberately outside DEFAULT_GROUPS: the default
+  // surface sits at its ceiling, and these are reached with SWFTE_TOOLS=…,environments,review.
+  ...tag('environments', environmentTools),
+  ...tag('environments', lifecycleTools),
+  ...tag('review', reviewTools),
 ];
 
 export type { ToolDefinition, ToolContext } from './_types.js';

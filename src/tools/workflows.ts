@@ -3,6 +3,14 @@ import type { ToolDefinition } from './_types.js';
 
 const Workspace = z.object({ workspaceId: z.string().optional() });
 
+/** Body for /execute: the caller's inputs, plus testingFlag when Sandbox is requested. 'live' strips a stray testingFlag. */
+export function executeBody(input: { inputs?: Record<string, unknown>; environment?: 'sandbox' | 'live' }): Record<string, unknown> {
+  const body = { ...(input.inputs ?? {}) };
+  if (input.environment === 'sandbox') body.testingFlag = true;
+  if (input.environment === 'live') delete body.testingFlag;
+  return body;
+}
+
 export const workflowTools: ToolDefinition[] = [
   {
     name: 'swfte_workflows_list',
@@ -154,6 +162,13 @@ export const workflowTools: ToolDefinition[] = [
       preDeploy: z.boolean().optional().describe('Deploy all models before starting, blocking until ready or preDeployTimeoutSeconds elapses.'),
       preDeployTimeoutSeconds: z.number().int().min(1).optional(),
       skipBilling: z.boolean().optional(),
+      environment: z
+        .enum(['sandbox', 'live'])
+        .optional()
+        .describe(
+          'sandbox runs the draft in the Sandbox: sends, payments and other side effects are captured, not delivered (the backend only honours this from the owner, via testingFlag). ' +
+            'live runs it as a normal execution. Omit to keep the current behaviour. The server stamps the environment on the execution; read it back from swfte_workflows_execution_status.',
+        ),
     }),
     execute: async (input, { client }) =>
       client.request({
@@ -165,7 +180,9 @@ export const workflowTools: ToolDefinition[] = [
           preDeployTimeoutSeconds: input.preDeployTimeoutSeconds,
           skipBilling: input.skipBilling,
         },
-        body: input.inputs ?? {},
+        // The environment selector is the server-stamped testingFlag: a client-supplied environment
+        // key is stripped by the backend, so Sandbox is requested the one way it is honoured.
+        body: executeBody(input),
         workspaceId: input.workspaceId,
       }),
   },

@@ -98,7 +98,7 @@ copy the secret into a header that has no use for it.
 
 ### Tool groups
 
-The full surface is 241 tools. Advertising all of them measurably degrades a
+The full surface is 283 tools. Advertising all of them measurably degrades a
 model's ability to pick the right one, so a **109-tool default** is advertised:
 
 ```
@@ -130,7 +130,7 @@ Available groups: `core`, `workflows`, `agents`, `chatflows`, `datasets`,
 `cost`, `mcp`, `analytics`, `experiments`, `connect`, `deployments`,
 `agent-mail`, `journeys`, `relay`, `extras` (eight tools another advertised tool
 covers, kept off the default surface), `apps`, `custom-nodes`,
-`widgets`.
+`widgets`, `environments` (Sandbox, promotion, teardown, deletes, data tables), `review` (proof, confidence, review sessions, agent policies).
 
 `agent-mail` is opt-in deliberately, not merely for the tool count: one of its
 tools sends email to real people, and its read tools return message bodies
