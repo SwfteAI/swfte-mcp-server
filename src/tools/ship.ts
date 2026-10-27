@@ -144,7 +144,7 @@ export const shipTools: ToolDefinition[] = [
         .string()
         .min(10)
         .describe('What to build, in plain language. Specific beats terse — name the trigger, the steps, the integrations, and the outcome.'),
-      model: z.string().optional().describe('Override the model used by the generator itself (not the model inside the built artifact).'),
+      model: z.string().optional().describe('Override the model used by the generator itself ("auto" is valid and the recommended default) (not the model inside the built artifact).'),
       autoCreate: z.boolean().optional().describe('Let the wizard persist the result itself instead of returning it for review. Default false.'),
       waitMs: z.number().int().min(5_000).optional().describe('How long to wait for completion before returning a resumable sessionId.'),
       options: z.record(z.unknown()).optional().describe('Kind-specific extras merged into the request (e.g. {attach:{kind:"agent",id:"…"}} for widgets).'),

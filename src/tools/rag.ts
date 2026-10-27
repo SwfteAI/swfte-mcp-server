@@ -38,7 +38,7 @@ export const ragTools: ToolDefinition[] = [
       query: z.string().min(1),
       documents: z.array(z.string()).min(1),
       topK: z.number().int().min(1).max(100).optional(),
-      model: z.string().optional(),
+      model: z.string().optional().describe('Model id. "auto" is valid and the recommended default.'),
     }),
     execute: async (input, { client }) =>
       client.request({

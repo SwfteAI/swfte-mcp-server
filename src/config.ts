@@ -71,7 +71,7 @@ export type ToolGroup = (typeof TOOL_GROUPS)[number];
 /**
  * Groups advertised when `SWFTE_TOOLS` is unset.
  *
- * The full surface is 241 tools, which measurably degrades a model's ability
+ * The full surface is 251 tools, which measurably degrades a model's ability
  * to pick the right one (test/tools.test.ts "the budget comment carries the measured counts" keeps
  * these two numbers true). This subset covers building, shipping, and inspecting
  * the artifacts people actually reach for; the rest stay one env var away.
@@ -146,7 +146,7 @@ export const DEFAULT_GROUPS: ToolGroup[] = [
   // these operations. The three catalog/provenance operations stay core so the
   // reuse path includes its contract and rationale; translate_check stays beside
   // export_code in workflows. This explicitly raises the budget 105 -> 109.
-  // Measured now: 241 registered, 109 advertised against the ceiling of 109 —
+  // Measured now: 251 registered, 109 advertised against the ceiling of 109 —
   //   core 44, workflows 17, agents 10, chatflows 12, deployments 7,
   //   datasets 6, modules 6, connect 4, untagged 3.
   // `journeys` and `relay` are deliberately absent, and that is a decision to

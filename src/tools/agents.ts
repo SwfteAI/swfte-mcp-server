@@ -158,7 +158,7 @@ export const agentTools: ToolDefinition[] = [
       'streams progress instead of blocking.',
     inputSchema: Workspace.extend({
       description: z.string().min(10).describe('What the agent should do, in plain language.'),
-      model: z.string().optional(),
+      model: z.string().optional().describe('Model id. "auto" is valid and the recommended default.'),
       toolIds: z.array(z.string()).optional(),
       knowledgeIds: z.array(z.string()).optional(),
     }),

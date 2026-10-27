@@ -1,6 +1,6 @@
 # Tool reference
 
-`@swfte/mcp-server` exposes **241 tools**, of which a curated **109** are
+`@swfte/mcp-server` exposes **251 tools**, of which a curated **109** are
 advertised by default. See [ATTACH.md](ATTACH.md) for `SWFTE_TOOLS`.
 
 `swfte_translate_check` is a read-only dry-run POST to
@@ -390,3 +390,23 @@ automatically by `swfte_run`), `pat_invalid`.
 
 A `degraded: true` on a run result means the backend load-shed — retry rather
 than changing the artifact.
+
+## Studio parity tools (group `relay`, not advertised by default)
+
+Every Studio UI action has a tool with the same verb and arguments. Endpoints
+for backend PRs #495 and #497 may not be deployed yet; a 404 is reported as
+`NOT_YET_AVAILABLE` ("not yet available on this server"), never faked.
+
+| Studio UI action | MCP tool | Endpoint |
+|---|---|---|
+| Run checks panel | `swfte_workflow_run_checks_get` | `GET /v2/workflow-executions/{id}/checks` |
+| Human inbox | `swfte_list_pending_gates` | `GET /v1/relay/runs/gates/pending` |
+| Approve / Deny / Edit a gate | `swfte_decide_gate` (needs `SWFTE_ALLOW_GATE_DECISIONS=1`) | `POST /v1/relay/runs/{runId}/gate/{gateId}` |
+| Decisions tab | `swfte_run_decisions` | `GET /v2/workflow-executions/{id}/decisions` |
+| Timeline tab | `swfte_run_timeline` | `GET /v2/workflow-executions/{id}/timeline` |
+| Open / submit a form | `swfte_get_form` / `swfte_submit_form` | `GET` / `POST /v2/forms/{path}` |
+| Canvas Validate / Connect / Disconnect | `swfte_canvas_validate` / `_connect` / `_disconnect` | pure (ported Studio graph-wiring core, pinned by Studio's parity fixture) |
+
+Setting a Human step is a workflow node-config update: use the existing
+workflow create/update tools. `model: "auto"` is valid wherever a model is
+accepted and is the recommended default.

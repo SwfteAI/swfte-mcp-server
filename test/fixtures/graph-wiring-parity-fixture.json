@@ -1,0 +1,770 @@
+{
+  "description": "Parity fixture for graph-wiring. catalog is keyed by canonical type; graphs are {nodes,edges}. Expected values are what the studio implementation returns.",
+  "catalog": {},
+  "graphs": {
+    "clean": {
+      "nodes": [
+        {
+          "id": "form",
+          "data": {
+            "type": "form-trigger",
+            "title": "Form Submission Trigger",
+            "kind": "workflow-trigger",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "valid",
+                "dataType": "json",
+                "kind": "data"
+              },
+              {
+                "id": "invalid",
+                "dataType": "json",
+                "kind": "error"
+              }
+            ]
+          }
+        },
+        {
+          "id": "llm",
+          "data": {
+            "type": "llm",
+            "title": "Large Language Model",
+            "config": {
+              "model": "gpt-4o"
+            },
+            "inputs": [
+              {
+                "id": "prompt",
+                "dataType": "text",
+                "kind": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "response",
+                "dataType": "text",
+                "kind": "data"
+              },
+              {
+                "id": "error",
+                "dataType": "any",
+                "kind": "error"
+              }
+            ]
+          }
+        },
+        {
+          "id": "out",
+          "data": {
+            "type": "output",
+            "title": "Output"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "1",
+          "source": "form",
+          "sourceHandle": "valid",
+          "target": "llm",
+          "targetHandle": "prompt"
+        },
+        {
+          "id": "2",
+          "source": "llm",
+          "sourceHandle": "response",
+          "target": "out",
+          "targetHandle": "input"
+        }
+      ]
+    },
+    "dumped": {
+      "nodes": [
+        {
+          "id": "form",
+          "data": {
+            "type": "form-trigger",
+            "title": "Form Submission Trigger",
+            "kind": "workflow-trigger",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "valid",
+                "dataType": "json",
+                "kind": "data"
+              },
+              {
+                "id": "invalid",
+                "dataType": "json",
+                "kind": "error"
+              }
+            ]
+          }
+        },
+        {
+          "id": "llm",
+          "data": {
+            "type": "llm",
+            "title": "Large Language Model",
+            "config": {
+              "model": "gpt-4o"
+            },
+            "inputs": [
+              {
+                "id": "prompt",
+                "dataType": "text",
+                "kind": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "response",
+                "dataType": "text",
+                "kind": "data"
+              },
+              {
+                "id": "error",
+                "dataType": "any",
+                "kind": "error"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cond",
+          "data": {
+            "type": "condition",
+            "title": "Conditional",
+            "inputs": [
+              {
+                "id": "input",
+                "dataType": "any",
+                "kind": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "true",
+                "dataType": "any",
+                "kind": "data"
+              },
+              {
+                "id": "false",
+                "dataType": "any",
+                "kind": "data"
+              }
+            ]
+          }
+        }
+      ],
+      "edges": []
+    },
+    "noTrigger": {
+      "nodes": [
+        {
+          "id": "llm",
+          "data": {
+            "type": "llm",
+            "title": "Large Language Model",
+            "config": {
+              "model": "gpt-4o"
+            },
+            "inputs": [
+              {
+                "id": "prompt",
+                "dataType": "text",
+                "kind": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "response",
+                "dataType": "text",
+                "kind": "data"
+              },
+              {
+                "id": "error",
+                "dataType": "any",
+                "kind": "error"
+              }
+            ]
+          }
+        },
+        {
+          "id": "out",
+          "data": {
+            "type": "output",
+            "title": "Output"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "1",
+          "source": "llm",
+          "sourceHandle": "response",
+          "target": "out",
+          "targetHandle": "input"
+        }
+      ]
+    },
+    "errorIntoData": {
+      "nodes": [
+        {
+          "id": "form",
+          "data": {
+            "type": "form-trigger",
+            "title": "Form Submission Trigger",
+            "kind": "workflow-trigger",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "valid",
+                "dataType": "json",
+                "kind": "data"
+              },
+              {
+                "id": "invalid",
+                "dataType": "json",
+                "kind": "error"
+              }
+            ]
+          }
+        },
+        {
+          "id": "llm",
+          "data": {
+            "type": "llm",
+            "title": "Large Language Model",
+            "config": {
+              "model": "gpt-4o"
+            },
+            "inputs": [
+              {
+                "id": "prompt",
+                "dataType": "text",
+                "kind": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "response",
+                "dataType": "text",
+                "kind": "data"
+              },
+              {
+                "id": "error",
+                "dataType": "any",
+                "kind": "error"
+              }
+            ]
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "1",
+          "source": "form",
+          "sourceHandle": "invalid",
+          "target": "llm",
+          "targetHandle": "prompt"
+        }
+      ]
+    },
+    "missingModel": {
+      "nodes": [
+        {
+          "id": "form",
+          "data": {
+            "type": "form-trigger",
+            "title": "Form Submission Trigger",
+            "kind": "workflow-trigger",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "valid",
+                "dataType": "json",
+                "kind": "data"
+              },
+              {
+                "id": "invalid",
+                "dataType": "json",
+                "kind": "error"
+              }
+            ]
+          }
+        },
+        {
+          "id": "llm",
+          "data": {
+            "type": "llm",
+            "title": "Large Language Model",
+            "config": {},
+            "inputs": [
+              {
+                "id": "prompt",
+                "dataType": "text",
+                "kind": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "response",
+                "dataType": "text",
+                "kind": "data"
+              },
+              {
+                "id": "error",
+                "dataType": "any",
+                "kind": "error"
+              }
+            ]
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "1",
+          "source": "form",
+          "sourceHandle": "valid",
+          "target": "llm",
+          "targetHandle": "prompt"
+        }
+      ]
+    },
+    "branchHalf": {
+      "nodes": [
+        {
+          "id": "form",
+          "data": {
+            "type": "form-trigger",
+            "title": "Form Submission Trigger",
+            "kind": "workflow-trigger",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "valid",
+                "dataType": "json",
+                "kind": "data"
+              },
+              {
+                "id": "invalid",
+                "dataType": "json",
+                "kind": "error"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cond",
+          "data": {
+            "type": "condition",
+            "title": "Conditional",
+            "inputs": [
+              {
+                "id": "input",
+                "dataType": "any",
+                "kind": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "true",
+                "dataType": "any",
+                "kind": "data"
+              },
+              {
+                "id": "false",
+                "dataType": "any",
+                "kind": "data"
+              }
+            ]
+          }
+        },
+        {
+          "id": "out",
+          "data": {
+            "type": "output",
+            "title": "Output"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "1",
+          "source": "form",
+          "sourceHandle": "valid",
+          "target": "cond",
+          "targetHandle": "input"
+        },
+        {
+          "id": "2",
+          "source": "cond",
+          "sourceHandle": "true",
+          "target": "out",
+          "targetHandle": "input"
+        }
+      ]
+    },
+    "cycle": {
+      "nodes": [
+        {
+          "id": "form",
+          "data": {
+            "type": "form-trigger",
+            "title": "Form Submission Trigger",
+            "kind": "workflow-trigger",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "valid",
+                "dataType": "json",
+                "kind": "data"
+              },
+              {
+                "id": "invalid",
+                "dataType": "json",
+                "kind": "error"
+              }
+            ]
+          }
+        },
+        {
+          "id": "llm",
+          "data": {
+            "type": "llm",
+            "title": "Large Language Model",
+            "config": {
+              "model": "gpt-4o"
+            },
+            "inputs": [
+              {
+                "id": "prompt",
+                "dataType": "text",
+                "kind": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "response",
+                "dataType": "text",
+                "kind": "data"
+              },
+              {
+                "id": "error",
+                "dataType": "any",
+                "kind": "error"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b",
+          "data": {
+            "type": "llm",
+            "title": "B",
+            "config": {
+              "model": "m"
+            },
+            "inputs": [
+              {
+                "id": "prompt",
+                "dataType": "text",
+                "kind": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "response",
+                "dataType": "text",
+                "kind": "data"
+              }
+            ]
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "1",
+          "source": "form",
+          "sourceHandle": "valid",
+          "target": "llm",
+          "targetHandle": "prompt"
+        },
+        {
+          "id": "2",
+          "source": "llm",
+          "sourceHandle": "response",
+          "target": "b",
+          "targetHandle": "prompt"
+        },
+        {
+          "id": "3",
+          "source": "b",
+          "sourceHandle": "response",
+          "target": "llm",
+          "targetHandle": "prompt"
+        }
+      ]
+    }
+  },
+  "validate": {
+    "clean": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "issues": [],
+      "summary": "No issues"
+    },
+    "dumped": {
+      "ok": false,
+      "errorCount": 4,
+      "warningCount": 2,
+      "issues": [
+        {
+          "rule": "trigger-no-outgoing",
+          "severity": "error",
+          "nodeId": "form",
+          "edgeId": null,
+          "label": "No next step"
+        },
+        {
+          "rule": "input-not-connected",
+          "severity": "error",
+          "nodeId": "llm",
+          "edgeId": null,
+          "label": "Not connected"
+        },
+        {
+          "rule": "config-missing",
+          "severity": "error",
+          "nodeId": "llm",
+          "edgeId": null,
+          "label": "Setup required"
+        },
+        {
+          "rule": "input-not-connected",
+          "severity": "error",
+          "nodeId": "cond",
+          "edgeId": null,
+          "label": "Not connected"
+        },
+        {
+          "rule": "branch-unconnected",
+          "severity": "warning",
+          "nodeId": "cond",
+          "edgeId": null,
+          "label": "“true” not connected"
+        },
+        {
+          "rule": "branch-unconnected",
+          "severity": "warning",
+          "nodeId": "cond",
+          "edgeId": null,
+          "label": "“false” not connected"
+        }
+      ],
+      "summary": "6 issues: Form Submission Trigger: No next step; Large Language Model: Not connected; +4 more"
+    },
+    "noTrigger": {
+      "ok": false,
+      "errorCount": 3,
+      "warningCount": 0,
+      "issues": [
+        {
+          "rule": "no-trigger",
+          "severity": "error",
+          "nodeId": null,
+          "edgeId": null,
+          "label": "No trigger"
+        },
+        {
+          "rule": "input-not-connected",
+          "severity": "error",
+          "nodeId": "llm",
+          "edgeId": null,
+          "label": "Not connected"
+        },
+        {
+          "rule": "config-missing",
+          "severity": "error",
+          "nodeId": "llm",
+          "edgeId": null,
+          "label": "Setup required"
+        }
+      ],
+      "summary": "3 issues: No trigger; Large Language Model: Not connected; +1 more"
+    },
+    "errorIntoData": {
+      "ok": false,
+      "errorCount": 1,
+      "warningCount": 0,
+      "issues": [
+        {
+          "rule": "incompatible-edge",
+          "severity": "error",
+          "nodeId": "llm",
+          "edgeId": "1",
+          "label": "Incompatible connection"
+        }
+      ],
+      "summary": "1 issue: Large Language Model: Incompatible connection"
+    },
+    "missingModel": {
+      "ok": false,
+      "errorCount": 1,
+      "warningCount": 0,
+      "issues": [
+        {
+          "rule": "config-missing",
+          "severity": "error",
+          "nodeId": "llm",
+          "edgeId": null,
+          "label": "Setup required"
+        }
+      ],
+      "summary": "1 issue: Large Language Model: Setup required"
+    },
+    "branchHalf": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 1,
+      "issues": [
+        {
+          "rule": "branch-unconnected",
+          "severity": "warning",
+          "nodeId": "cond",
+          "edgeId": null,
+          "label": "“false” not connected"
+        }
+      ],
+      "summary": "1 issue: Conditional: “false” not connected"
+    },
+    "cycle": {
+      "ok": false,
+      "errorCount": 1,
+      "warningCount": 0,
+      "issues": [
+        {
+          "rule": "cycle",
+          "severity": "error",
+          "nodeId": "b",
+          "edgeId": null,
+          "label": "Cycle"
+        }
+      ],
+      "summary": "1 issue: B: Cycle"
+    }
+  },
+  "commands": [
+    {
+      "graph": "dumped",
+      "text": "connect form.valid -> llm.prompt",
+      "result": {
+        "ok": true,
+        "action": "connect",
+        "edge": {
+          "source": "form",
+          "sourceHandle": "valid",
+          "target": "llm",
+          "targetHandle": "prompt"
+        }
+      }
+    },
+    {
+      "graph": "dumped",
+      "text": "connect form.invalid -> llm.prompt",
+      "result": {
+        "ok": false,
+        "code": "incompatible",
+        "reason": "Can’t connect “Form Submission Trigger”.invalid to “Large Language Model”.prompt: “invalid” is an error output and “prompt” expects data."
+      }
+    },
+    {
+      "graph": "dumped",
+      "text": "connect llm -> form",
+      "result": {
+        "ok": false,
+        "code": "into-trigger",
+        "reason": "Can’t connect into “Form Submission Trigger”: trigger nodes start the flow and take no incoming connection."
+      }
+    },
+    {
+      "graph": "clean",
+      "text": "connect form.valid -> llm.prompt",
+      "result": {
+        "ok": false,
+        "code": "duplicate",
+        "reason": "“Form Submission Trigger”.valid is already connected to “Large Language Model”.prompt."
+      }
+    },
+    {
+      "graph": "clean",
+      "text": "disconnect form -> llm",
+      "result": {
+        "ok": true,
+        "action": "disconnect",
+        "removeEdgeIds": [
+          "1"
+        ]
+      }
+    },
+    {
+      "graph": "cycle",
+      "text": "connect b.response -> llm.prompt",
+      "result": {
+        "ok": false,
+        "code": "duplicate",
+        "reason": "“B”.response is already connected to “Large Language Model”.prompt."
+      }
+    }
+  ],
+  "autoWire": [
+    {
+      "graph": "dumped",
+      "newNodeId": "llm",
+      "selectedId": "form",
+      "result": {
+        "edge": {
+          "source": "form",
+          "sourceHandle": "valid",
+          "target": "llm",
+          "targetHandle": "prompt"
+        },
+        "anchorId": "form",
+        "notConnected": false
+      }
+    },
+    {
+      "graph": "dumped",
+      "newNodeId": "llm",
+      "lastAddedId": "cond",
+      "result": {
+        "edge": {
+          "source": "cond",
+          "sourceHandle": "true",
+          "target": "llm",
+          "targetHandle": "prompt"
+        },
+        "anchorId": "cond",
+        "notConnected": false
+      }
+    },
+    {
+      "graph": "branchHalf",
+      "newNodeId": "out",
+      "selectedId": "cond",
+      "result": {
+        "edge": {
+          "source": "cond",
+          "sourceHandle": "false",
+          "target": "out",
+          "targetHandle": "input"
+        },
+        "anchorId": "cond",
+        "notConnected": false
+      }
+    }
+  ]
+}

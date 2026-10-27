@@ -35,6 +35,7 @@ import { appWizardTools } from './app-wizard.js';
 import { customNodeWizardTools } from './custom-node-wizard.js';
 import { journeyTools } from './journeys.js';
 import { relayRunTools } from './relay-runs.js';
+import { studioParityTools } from './studio-parity.js';
 import { relayMailboxTools } from './relay-mailboxes.js';
 // Studio as source of truth: reuse-first, code bridge, approval-gated wiring.
 import { catalogTools } from './catalog.js';
@@ -103,6 +104,7 @@ export const allTools: ToolDefinition[] = [
   ...tag('journeys', journeyTools),
   ...tag('relay', relayRunTools),
   ...tag('relay', relayMailboxTools),
+  ...tag('relay', studioParityTools),
 ];
 
 export type { ToolDefinition, ToolContext } from './_types.js';

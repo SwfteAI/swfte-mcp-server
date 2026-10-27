@@ -31,7 +31,7 @@ export const customNodeWizardTools: ToolDefinition[] = [
     name: 'swfte_custom_nodes_generate',
     description: 'Generate a custom workflow node from PROMPT, DOC, URL, or a small base64 SCREENSHOT. Optional autoCreate persists it. This starts a billable generation even though the backend uses GET; never retry automatically. Input is query transported, limited to 6000 characters.',
     inputSchema: z.object({ workspaceId: id(), mode: CustomNodeModeEnum, input: z.string().trim().min(1).max(6000),
-      autoCreate: z.boolean().default(false), model: z.string().min(1).optional() }),
+      autoCreate: z.boolean().default(false), model: z.string().min(1).optional().describe('Model id. "auto" is valid and the recommended default.') }),
     execute: async (input, { client }) => customNodeTerminal(await client.request({
       method: 'GET', path: `${base(input.workspaceId)}/wizard/generate/stream`, workspaceId: input.workspaceId,
       query: { mode: input.mode, input: input.input, autoCreate: input.autoCreate, model: input.model },
