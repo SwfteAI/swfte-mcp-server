@@ -17,7 +17,7 @@ If you don't know what Swfte is, [start here](https://www.swfte.com). It's the u
 
 ## What this gives you
 
-- **241 MCP tools** (109 advertised by default; gate resolution needs `SWFTE_ALLOW_GATE_DECISIONS=1`) that wrap every important V2 endpoint — agents, chatflows, workflows, Relay journeys/runs/mailboxes, conversations, datasets, files, RAG, MCP-on-MCP, modules, marketplace, voice, audit, cost-control.
+- **243 MCP tools** (109 advertised by default; gate resolution needs `SWFTE_ALLOW_GATE_DECISIONS=1`) that wrap every important V2 endpoint — agents, chatflows, workflows, Relay journeys/runs/mailboxes, conversations, datasets, files, RAG, MCP-on-MCP, modules, marketplace, voice, audit, cost-control.
 - **Stdio transport** — works out of the box with Claude Desktop and Claude Code.
 - **Workspace-scoped** — set `SWFTE_WORKSPACE_ID` once, or pass `workspaceId` per call.
 - **Credential stays local** — your API key is read from the environment of the machine running the MCP server, sent only to `SWFTE_BASE_URL`, and never written to disk or returned to the model. See [Security model](#security-model) for what the server can read, write and send.
@@ -51,7 +51,7 @@ widget, application, or MCP server**.
   server-side page cap, read-merge-write updates where the raw PATCH would wipe
   omitted fields, retry with load-shedding detection, and typed error envelopes
   carrying the backend's own code plus a suggested action.
-- **241 tools available, 109 advertised by default**, adjustable via `SWFTE_TOOLS`.
+- **243 tools available, 109 advertised by default**, adjustable via `SWFTE_TOOLS`.
 - **Stdio transport**, multi-arch Docker image, and Zod-typed inputs published
   as JSON Schema over `tools/list`.
 
@@ -236,7 +236,7 @@ or `mcp-server`.
 | Cost control | `swfte_cost_*` | `cost` | |
 | Agent mail | `swfte_agent_mail_*` | `agent-mail` | |
 
-Advertising all 241 tools measurably degrades a model's ability to pick the
+Advertising all 243 tools measurably degrades a model's ability to pick the
 right one, so 109 are advertised by default. `SWFTE_TOOLS=all` widens it, and
 `swfte_whoami` reports which groups are live and what is hidden — nothing
 disappears silently.
@@ -491,7 +491,9 @@ files (`.env`, keys), binaries, symlinks and files over 200 KB are never
 uploaded, and nothing outside the project directory is read. The MCP face is
 `swfte_compliance_scan_code`; `swfte_compliance_assess`,
 `swfte_get_evidence_record`, `swfte_compliance_export` and
-`swfte_compliance_history` cover artifacts. A Control Evidence Record supports
+`swfte_compliance_history` cover artifacts. `swfte_findings_list` and
+`swfte_finding_get` read what the workspace's rules found; deciding on
+a finding stays in Studio. Those two are in the `audit` group: add it to `SWFTE_TOOLS`. A Control Evidence Record supports
 your audit; it is not an audit opinion.
 
 ### Where your credential goes
