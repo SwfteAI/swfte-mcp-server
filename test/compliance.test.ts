@@ -370,6 +370,50 @@ describe('swfte_compliance_export and swfte_compliance_history', () => {
   });
 });
 
+describe('swfte_findings_list and swfte_finding_get', () => {
+  const FINDING = { id: 'fnd_1', workspaceId: 'ws1', severity: 'HIGH', status: 'OPEN', title: 'Unapproved model', evidenceJson: '{"model":"x"}' };
+
+  test('the list passes the filters on, counts every match and leaves the evidence out', async () => {
+    route('GET', /^\/v2\/nexus\/findings$/, { body: { data: [FINDING], page: 2, limit: 5, total: 6, hasMore: false } });
+    const out = await run('swfte_findings_list', { status: 'OPEN', severity: 'HIGH', page: 2, limit: 5 });
+    assert.deepEqual(seen[0].query, { status: 'OPEN', severity: 'HIGH', page: '2', limit: '5' });
+    assert.equal(out.total, 6);
+    assert.equal(out.findings[0].id, 'fnd_1');
+    assert.equal(out.findings[0].hasEvidence, true);
+    assert.equal('evidenceJson' in out.findings[0], false);
+  });
+
+  test('an unknown status or severity is refused: the backend would answer with everything', () => {
+    const { inputSchema } = tool('swfte_findings_list');
+    assert.equal(inputSchema.safeParse({ status: 'CLOSED' }).success, false);
+    assert.equal(inputSchema.safeParse({ severity: 'SEVERE' }).success, false);
+    assert.equal(inputSchema.safeParse({ status: 'OPEN', severity: 'CRITICAL' }).success, true);
+  });
+
+  test('nothing recorded is said as that; an answer without a list, or a refusal, is never "no findings"', async () => {
+    route('GET', /^\/v2\/nexus\/findings$/, { body: { data: [], page: 1, total: 0, hasMore: false } });
+    assert.match((await run('swfte_findings_list', {})).empty, /not proof/);
+    route('GET', /^\/v2\/nexus\/findings$/, { body: { message: 'later' } });
+    await assert.rejects(run('swfte_findings_list', {}), /no list/);
+    route('GET', /^\/v2\/nexus\/findings$/, { status: 403, body: { error: 'NEXUS_FEATURE_DISABLED' } });
+    await assert.rejects(run('swfte_findings_list', {}));
+  });
+
+  test('one finding comes with its evidence, as JSON or as the text it is, and its id is escaped', async () => {
+    route('GET', /^\/v2\/nexus\/findings\/fnd_1$/, { body: FINDING });
+    assert.deepEqual((await run('swfte_finding_get', { id: 'fnd_1' })).evidence, { model: 'x' });
+    route('GET', /^\/v2\/nexus\/findings\/fnd_2$/, { body: { ...FINDING, id: 'fnd_2', evidenceJson: '{"model":"x"} reason: known' } });
+    assert.equal((await run('swfte_finding_get', { id: 'fnd_2' })).evidence, '{"model":"x"} reason: known');
+    route('GET', /^\/v2\/nexus\/findings\/.+$/, { body: FINDING });
+    await run('swfte_finding_get', { id: '../policies' });
+    assert.equal(seen.at(-1)!.path, '/v2/nexus/findings/..%2Fpolicies');
+  });
+
+  test('both only read', () => {
+    for (const name of ['swfte_findings_list', 'swfte_finding_get']) assert.equal(tool(name).readOnly, true);
+  });
+});
+
 /* ── CLI: verify --compliance, add scan ──────────────────────────────────── */
 
 const WF_CONTRACT = {

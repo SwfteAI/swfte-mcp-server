@@ -1,6 +1,6 @@
 # Tool reference
 
-`@swfte/mcp-server` exposes **241 tools**, of which a curated **109** are
+`@swfte/mcp-server` exposes **243 tools**, of which a curated **109** are
 advertised by default. See [ATTACH.md](ATTACH.md) for `SWFTE_TOOLS`.
 
 `swfte_translate_check` is a read-only dry-run POST to
@@ -78,6 +78,16 @@ does either; `swfte_compliance_assess` returns the Studio link.
 | `swfte_get_evidence_record` | GET | `/v2/compliance/evidence-records/{id}` + `/verify` + `/signing-key` (offline Ed25519 check) |
 | `swfte_compliance_export` | GET | `/v2/compliance/export?format=json\|csv` — manifest `bodySha256` / CSV hash recomputed locally |
 | `swfte_compliance_history` | GET | `/v2/compliance/controls/{controlId}/history?target=<kind>:<id>` |
+
+## Findings (`audit` group, opt-in)
+
+What the workspace's rules found, as Studio shows it under Compliance. Deciding on a finding stays in Studio.
+Hidden by default: add `audit` to `SWFTE_TOOLS`.
+
+| Tool | Method | Path |
+|---|---|---|
+| `swfte_findings_list` | GET | `/v2/nexus/findings?status=&severity=&page=&limit=` — newest first, without the evidence; read only |
+| `swfte_finding_get` | GET | `/v2/nexus/findings/{id}` — one finding with its evidence; read only |
 
 ## Agents — `swfte_agents_*`
 
